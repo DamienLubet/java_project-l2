@@ -12,7 +12,4 @@ public interface World {
 
     Map getGrid();
 
-
-
-
 }

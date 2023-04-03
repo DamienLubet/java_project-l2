@@ -26,7 +26,7 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         return lives;
     }
 
-    public void setLives() { this.lives  = this.lives - 1; }
+    public void setLives() { this.lives  -= 1; }
     public int getEnergy() { return energy;}
 
     public Direction getDirection() {
@@ -57,6 +57,7 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
     @Override
     public final boolean canMove(Direction direction) {
         // TO UPDATE
+        // Vérifications so that the player can't go out of the grid
         Position nextPos = direction.nextPosition(getPosition());
         if (nextPos.x() < 0 || nextPos.x() >= game.world().getGrid().width()){
             return false;
@@ -96,9 +97,9 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         System.out.println("I am taking the heart, I should do something ...");
     }
 
-    public void take(Bee bee) {
-        System.out.println("I am dead");
-    }
+    //public void take(Bee bee) {
+      //  System.out.println("Ayayaye ça pique");
+    //}
 
     public void take(Princesse princesse) {
         System.out.println("I am saving the princess, I should do something ...");
@@ -115,11 +116,11 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
     public void take(Key key) {
         System.out.println("I am taking the key, I can open the door ...");
     }
-    public void kill(Bee bee){
-        if(this.getPosition() == bee.getPosition()){
-            bee.takenBy(this);
-        }
-    }
+    //public void kill(Bee bee){
+       // if(this.getPosition() == bee.getPosition()){
+       //     bee.takenBy(this);
+       // }
+   // }
     @Override
     public void doMove(Direction direction) {
         // This method is called only if the move is possible, do not check again

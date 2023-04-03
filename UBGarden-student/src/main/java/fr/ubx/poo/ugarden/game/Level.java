@@ -75,12 +75,6 @@ public class Level implements Map {
                         decors.put(position, new Carrots(position));
                         break;
                     }
-                    case Bee: {
-                        Decor grass = new Grass(position);
-                        grass.setBonus(new Bee(position, grass));
-                        decors.put(position, grass);
-                        break;
-                    }
                     default:
                         throw new RuntimeException("EntityCode " + mapEntity.name() + " not processed");
                 }

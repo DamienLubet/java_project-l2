@@ -6,7 +6,7 @@ package fr.ubx.poo.ugarden.engine;
 
 import fr.ubx.poo.ugarden.game.Direction;
 import fr.ubx.poo.ugarden.game.Game;
-import fr.ubx.poo.ugarden.go.bonus.Bee;
+import fr.ubx.poo.ugarden.go.personage.Bee;
 import fr.ubx.poo.ugarden.go.personage.Player;
 import fr.ubx.poo.ugarden.view.*;
 import javafx.animation.AnimationTimer;
@@ -29,6 +29,7 @@ public final class GameEngine {
     private static AnimationTimer gameLoop;
     private final Game game;
     private final Player player;
+    private final Bee bee;
     private final List<Sprite> sprites = new LinkedList<>();
     private final Set<Sprite> cleanUpSprites = new HashSet<>();
     private final Stage stage;
@@ -40,6 +41,7 @@ public final class GameEngine {
         this.stage = stage;
         this.game = game;
         this.player = game.getPlayer();
+        this.bee = game.getBee();
         initialize();
         buildAndSetGameLoop();
     }
@@ -78,6 +80,7 @@ public final class GameEngine {
         }
 
         sprites.add(new SpritePlayer(layer, player));
+        sprites.add(new SpriteBee(layer,bee));
     }
 
     void buildAndSetGameLoop() {

@@ -12,7 +12,7 @@ public class MapLevel {
 
 
     private Position playerPosition = null;
-    private Position[] beePosition = null;
+    private Position beePosition = null;
 
     public MapLevel(int width, int height) {
         this.width = width;
@@ -46,5 +46,18 @@ public class MapLevel {
                     playerPosition = new Position(1, i, j);
                 }
         return playerPosition;
+    }
+
+    public Position getBeePosition() {
+        for (int i = 0; i < width; i++)
+            for (int j = 0; j < height; j++)
+                if (grid[j][i] == Bee) {
+                   // if (beePosition != null)
+                     //   throw new RuntimeException("Multiple definition of bee");
+                    set(i, j, Grass);
+                    // Bee can be only on level 1
+                    beePosition = new Position(1, i, j);
+                }
+        return beePosition;
     }
 }
