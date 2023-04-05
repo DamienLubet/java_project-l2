@@ -31,7 +31,7 @@ public class Bee extends GameObject implements Movable{
 
     public Bee(Game game, Position position) {
         super(game, position);
-        this.direction = Direction.DOWN;
+        this.direction = Direction.random();
         this.lives = 1;
     }
 
@@ -70,14 +70,10 @@ public class Bee extends GameObject implements Movable{
         timeMove.start();
         timeMove.update(now);
         if(!timeMove.isRunning()){
-            if (canMove(direction)) {
+            Direction newDirection = Direction.random();
+            if (canMove(newDirection)) {
+                direction = newDirection;
                 doMove(direction);
-            } else {
-                Direction newDirection = Direction.random();
-                if (canMove(newDirection)) {
-                    direction = newDirection;
-                    doMove(direction);
-                }
             }
         }
     }

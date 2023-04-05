@@ -28,7 +28,7 @@ public class SpritePlayer extends Sprite {
         Image image = getImage(player.getDirection());
 
         if(player.isInvincible()){
-            effect.setBrightness(20);
+            effect.setBrightness(0.7);
         setImage(image, effect);}
         else{
         setImage(image);}

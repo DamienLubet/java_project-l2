@@ -19,9 +19,6 @@ public class MapLevel {
 
     private List<Position> beesPositions = new ArrayList<>();
 
-    public List getbeesPositions(){ return beesPositions;}
-
-
     public MapLevel(int width, int height) {
         this.width = width;
         this.height = height;
