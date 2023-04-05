@@ -72,10 +72,10 @@ public class StatusBar {
     }
 
     public void update(Game game) {
-        lives.setText("?");
-        keys.setText("?");
-        energy.setText("?");
-        diseaseLevel.setText("x?");
+        lives.setText("x"+game.getPlayer().getLives());
+        keys.setText("x"+game.getPlayer().getNbKey());
+        energy.setText("x"+game.getPlayer().getEnergy());
+        diseaseLevel.setText("x"+game.getPlayer().getDiseaselevel());
     }
 
 }

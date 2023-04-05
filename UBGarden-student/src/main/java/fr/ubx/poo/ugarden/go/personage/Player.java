@@ -22,12 +22,16 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
     private boolean moveRequested = true;
     private int energy;
     private int lives;
+    private int diseaselevel;
+
+    private int nbKey;
     public int getLives() {
         return lives;
     }
-
     public void setLives(int l) { this.lives += l; }
     public int getEnergy() { return energy;}
+    public int getDiseaselevel() {return diseaselevel;}
+    public int getNbKey() {return nbKey;}
 
     public Direction getDirection() {
         return direction;
@@ -90,6 +94,8 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         this.direction = Direction.DOWN;
         this.lives = game.configuration().playerLives();
         this.energy = game.configuration().playerEnergy();
+        this.diseaselevel = 0;
+        this.nbKey = 0;
     }
 
     @Override
@@ -97,10 +103,6 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         setLives(1);
     System.out.println("I am taking the heart, I should do something ...");
     }
-
-    //public void take(Bee bee) {
-     //   System.out.println("Ayayaye ça pique");
-    //}
 
     public void take(Princesse princesse) {
         System.out.println("I am saving the princess, I should do something ...");
@@ -111,10 +113,12 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
     }
 
     public void take(PoisonedApple poisonedApple) {
+        diseaselevel++;
         System.out.println("I am eating a poisoned apple, I should do something ...");
     }
 
     public void take(Key key) {
+        nbKey++;
         System.out.println("I am taking the key, I can open the door ...");
     }
     //public void kill(Bee bee){

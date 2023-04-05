@@ -63,47 +63,40 @@ public class Bee extends GameObject implements Movable{
         return true;
     }
 
+    @Override
+    public void doMove(Direction direction) {
+    }
+
     public void update(long now) {
         if (moveRequested) {
-            Direction newDirection;
-            do {
-                // Générer un nombre aléatoire entre 0 et 3 inclusivement
-                int random = (int) (Math.random() * 4);
-                // Modifier la direction de l'abeille en fonction du nombre aléatoire
-                switch (random) {
-                    case 0:
-                        newDirection = Direction.UP;
-                        break;
-                    case 1:
-                        newDirection = Direction.DOWN;
-                        break;
-                    case 2:
-                        newDirection = Direction.LEFT;
-                        break;
-                    case 3:
-                        newDirection = Direction.RIGHT;
-                        break;
-                    default:
-                        newDirection = direction; // Utiliser la direction courante en cas d'erreur
-                        break;
-                }
-            } while (!canMove(newDirection)); // Répéter jusqu'à ce qu'une direction valide soit choisie
-            direction = newDirection;
-            doMove(direction);
+            if (canMove(direction)) {
+                doMoveRandom();
+            }
         }
-        moveRequested = true;
+        moveRequested = false;
     }
 
 
+    public void doMoveRandom() {
+            // Générer un nombre aléatoire entre 0 et 3 inclusivement
+            int random = (int) (Math.random() * 4);
+            // Modifier la direction de l'abeille en fonction du nombre aléatoire
+            switch (random) {
+                case 0:
+                    direction = Direction.UP;
+                    break;
+                case 1:
+                    direction = Direction.DOWN;
+                    break;
+                case 2:
+                    direction = Direction.LEFT;
+                    break;
+                case 3:
+                    direction = Direction.RIGHT;
+                    break;
 
-    @Override
-    public void doMove(Direction direction) {
-        // This method is called only if the move is possible, do not check again
-        Position nextPos = direction.nextPosition(getPosition());
-        Decor next = game.world().getGrid().get(nextPos);
-        setPosition(nextPos);
-        if (next != null)
-            next.takenBy2(this);
+            }
+
     }
 
 
