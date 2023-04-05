@@ -6,6 +6,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
+import java.util.List;
 import java.util.Properties;
 
 public class GameLauncher {
@@ -48,12 +49,12 @@ public class GameLauncher {
         if (playerPosition == null)
             throw new RuntimeException("Player not found");
 
-        Position beePosition = mapLevel.getBeePosition();
-        if (beePosition == null)
+        List<Position> beePositions = mapLevel.getBeesPositions();
+        if (beePositions == null)
             throw new RuntimeException("Bee not found");
         Configuration configuration = getConfiguration(emptyConfig);
         WorldLevels world = new WorldLevels(1);
-        Game game = new Game(world, configuration, playerPosition, beePosition);
+        Game game = new Game(world, configuration, playerPosition, beePositions);
         Map level = new Level(game, 1, mapLevel);
         world.put(1, level);
         return game;

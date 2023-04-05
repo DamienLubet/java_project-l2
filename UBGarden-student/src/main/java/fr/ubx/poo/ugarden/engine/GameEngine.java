@@ -6,6 +6,7 @@ package fr.ubx.poo.ugarden.engine;
 
 import fr.ubx.poo.ugarden.game.Direction;
 import fr.ubx.poo.ugarden.game.Game;
+import fr.ubx.poo.ugarden.game.Position;
 import fr.ubx.poo.ugarden.go.personage.Bee;
 import fr.ubx.poo.ugarden.go.personage.Player;
 import fr.ubx.poo.ugarden.view.*;
@@ -29,7 +30,7 @@ public final class GameEngine {
     private static AnimationTimer gameLoop;
     private final Game game;
     private final Player player;
-    private final Bee bee;
+
     private final List<Sprite> sprites = new LinkedList<>();
     private final Set<Sprite> cleanUpSprites = new HashSet<>();
     private final Stage stage;
@@ -41,7 +42,6 @@ public final class GameEngine {
         this.stage = stage;
         this.game = game;
         this.player = game.getPlayer();
-        this.bee = game.getBee();
         initialize();
         buildAndSetGameLoop();
     }
@@ -80,7 +80,10 @@ public final class GameEngine {
         }
 
         sprites.add(new SpritePlayer(layer, player));
-        sprites.add(new SpriteBee(layer,bee));
+        List<Bee> beeList = game.getBeeList();
+        for (Bee bee : beeList) {
+            sprites.add(new SpriteBee(layer, bee));
+        }
     }
 
     void buildAndSetGameLoop() {
@@ -118,6 +121,19 @@ public final class GameEngine {
 
     private void checkCollision(long now) {
         // Check a collision between a bee and the player
+        // Get player position
+        Position playerPos = player.getPosition();
+        // Check collision with bees
+        for (Bee bee : game.getBeeList()) {
+            Position beePos = bee.getPosition();
+            if (playerPos.equals(beePos)) {
+                // Collision detected
+                player.setLives(-1);
+                // on doit aussi supprimer l'abeille de la liste
+                System.out.println("ayayaye ça pique");
+            }
+        }
+
     }
 
     private void processInput(long now) {

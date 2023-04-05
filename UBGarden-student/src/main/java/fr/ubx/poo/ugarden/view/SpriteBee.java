@@ -6,10 +6,11 @@ package fr.ubx.poo.ugarden.view;
 
 import fr.ubx.poo.ugarden.game.Direction;
 import fr.ubx.poo.ugarden.go.personage.Bee;
-import fr.ubx.poo.ugarden.go.personage.Player;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
+
+import java.util.ArrayList;
 
 public class SpriteBee extends Sprite {
     private final ColorAdjust effect = new ColorAdjust();

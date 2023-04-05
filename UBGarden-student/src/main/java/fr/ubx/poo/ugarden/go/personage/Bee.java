@@ -57,7 +57,7 @@ public class Bee extends GameObject implements Movable{
             return false;
         }
         Decor next = game.world().getGrid().get(nextPos);
-        if (next instanceof Tree || next instanceof Flowers){
+        if (next instanceof Tree){
             return false;
         }
         return true;
@@ -65,12 +65,36 @@ public class Bee extends GameObject implements Movable{
 
     public void update(long now) {
         if (moveRequested) {
-            if (canMove(direction)) {
-                doMove(direction);
-            }
+            Direction newDirection;
+            do {
+                // Générer un nombre aléatoire entre 0 et 3 inclusivement
+                int random = (int) (Math.random() * 4);
+                // Modifier la direction de l'abeille en fonction du nombre aléatoire
+                switch (random) {
+                    case 0:
+                        newDirection = Direction.UP;
+                        break;
+                    case 1:
+                        newDirection = Direction.DOWN;
+                        break;
+                    case 2:
+                        newDirection = Direction.LEFT;
+                        break;
+                    case 3:
+                        newDirection = Direction.RIGHT;
+                        break;
+                    default:
+                        newDirection = direction; // Utiliser la direction courante en cas d'erreur
+                        break;
+                }
+            } while (!canMove(newDirection)); // Répéter jusqu'à ce qu'une direction valide soit choisie
+            direction = newDirection;
+            doMove(direction);
         }
-        moveRequested = false;
+        moveRequested = true;
     }
+
+
 
     @Override
     public void doMove(Direction direction) {
@@ -81,6 +105,8 @@ public class Bee extends GameObject implements Movable{
         if (next != null)
             next.takenBy2(this);
     }
+
+
 
     @Override
     public String toString() {

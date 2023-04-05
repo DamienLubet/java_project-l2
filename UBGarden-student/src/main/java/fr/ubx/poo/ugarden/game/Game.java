@@ -1,5 +1,6 @@
 package fr.ubx.poo.ugarden.game;
 
+import fr.ubx.poo.ugarden.go.decor.Decor;
 import fr.ubx.poo.ugarden.go.personage.Bee;
 import fr.ubx.poo.ugarden.go.personage.Player;
 
@@ -17,28 +18,29 @@ public class Game {
 
     private final World world;
     private final Player player;
-    private final Bee bee;
 
-    //private final ArrayList<Bee> bees;
+    private final ArrayList bees;
 
     private boolean switchLevelRequested = false;
     private int switchLevel;
 
-    public Game(World world, Configuration configuration, Position playerPosition, Position beePosition) {
+    public Game(World world, Configuration configuration, Position playerPosition, List<Position> beesPositions) {
         this.configuration = configuration;
         this.world = world;
         player = new Player(this, playerPosition);
-        bee = new Bee(this,beePosition);
-        //bees = new ArrayList<>();
-       // bees.add(new Bee(this, beePosition));
+        bees = new ArrayList<>();
+        for (Position pos : beesPositions) {
+            bees.add(new Bee(this, pos));
+
+        }
     }
 
 
-    public Player getPlayer() {
-        return this.player;
-    }
+    public Player getPlayer() {return this.player;}
 
-    public Bee getBee() {return this.bee;}
+    public List<Bee> getBeeList() {
+        return bees;
+    }
 
 
     public World world() {

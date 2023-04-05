@@ -26,7 +26,7 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         return lives;
     }
 
-    public void setLives() { this.lives  -= 1; }
+    public void setLives(int l) { this.lives += l; }
     public int getEnergy() { return energy;}
 
     public Direction getDirection() {
@@ -94,11 +94,12 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
 
     @Override
     public void take(Heart heart) {
-        System.out.println("I am taking the heart, I should do something ...");
+        setLives(1);
+    System.out.println("I am taking the heart, I should do something ...");
     }
 
     //public void take(Bee bee) {
-      //  System.out.println("Ayayaye ça pique");
+     //   System.out.println("Ayayaye ça pique");
     //}
 
     public void take(Princesse princesse) {
@@ -129,6 +130,7 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         setPosition(nextPos);
         if (next != null)
             next.takenBy(this);
+
     }
 
     @Override
