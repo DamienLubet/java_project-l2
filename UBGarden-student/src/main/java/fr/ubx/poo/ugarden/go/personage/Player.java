@@ -26,6 +26,7 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
     private int diseaselevel;
     private int nbKey;
     private boolean gameWin = false;
+    private Timer timeEnergy;
     public int getLives() {
         return lives;
     }
@@ -59,7 +60,7 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         if (next instanceof Tree || next instanceof Flowers){
             return false;
         }
-        if(this.energy - next.energyConsumptionWalk() < 0){
+        if(this.energy - this.diseaselevel * next.energyConsumptionWalk() < 0){
             return false;
         }
         this.energy = this.energy - this.diseaselevel * next.energyConsumptionWalk();
@@ -70,7 +71,18 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         if (moveRequested) {
             if (canMove(direction)) {
                 doMove(direction);
+                timeEnergy = null;
             }
+        }else{
+            if(timeEnergy == null)
+                timeEnergy = new Timer(game.configuration().energyRecoverDuration());
+                timeEnergy.start();
+                timeEnergy.update(now);
+                if (!timeEnergy.isRunning()) {
+                    if (this.energy < game.configuration().playerEnergy()) {
+                        this.energy++;
+                    }
+                }
         }
         moveRequested = false;
     }
@@ -109,8 +121,6 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
     public void take(PoisonedApple poisonedApple) {
         diseaselevel++;
         poisonedApple.remove();
-        //Timer time = new Timer(game.configuration().diseaseDuration());
-        //time.start();
     }
 
     public void take(Key key) {
