@@ -123,12 +123,15 @@ public final class GameEngine {
         // Get player position
         Position playerPos = player.getPosition();
         // Check collision with bees
-        for (Bee bee : game.getBeeList()) {
+        for (int i = 0; i < game.getBeeList().size(); i++) {
+            Bee bee = game.getBeeList().get(i);
             Position beePos = bee.getPosition();
             if (playerPos.equals(beePos)) {
                 // Collision detected
                 player.setLives(-1);
                 // delete bee in the list
+                bee.remove();
+                game.getBeeList().remove(bee);
             }
         }
 
