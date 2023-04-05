@@ -8,6 +8,7 @@ import fr.ubx.poo.ugarden.game.Direction;
 import fr.ubx.poo.ugarden.go.personage.Player;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 
 public class SpritePlayer extends Sprite {
@@ -15,16 +16,24 @@ public class SpritePlayer extends Sprite {
 
     public SpritePlayer(Pane layer, Player player) {
         super(layer, null, player);
-        // effect.setBrightness(0.5);
+
+
         updateImage();
     }
 
     @Override
     public void updateImage() {
         Player player = (Player) getGameObject();
+
         Image image = getImage(player.getDirection());
-        setImage(image);
+
+        if(player.isInvincible()){
+            effect.setBrightness(20);
+        setImage(image, effect);}
+        else{
+        setImage(image);}
     }
+
 
     private Image getImage(Direction direction) {
         return ImageResourceFactory.getInstance().getPlayer(direction);

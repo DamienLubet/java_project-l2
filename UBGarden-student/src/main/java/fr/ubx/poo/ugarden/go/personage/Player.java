@@ -22,11 +22,20 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
     private Direction direction;
     private boolean moveRequested = true;
     private int energy;
+    private Timer timeEnergy;
     private int lives;
     private int diseaselevel;
+    private Timer timeDisease;
+    private Timer timeInvincibility;
+    private boolean invincible = false;
     private int nbKey;
     private boolean gameWin = false;
-    private Timer timeEnergy;
+
+    public void setInvincibilitytoTrue(){ this.invincible = true;}
+    public boolean isInvincible() {
+        return invincible;
+    }
+
     public int getLives() {
         return lives;
     }
@@ -83,6 +92,26 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
                         this.energy++;
                     }
                 }
+            if(diseaselevel != 1){
+                if(timeDisease == null)
+                    timeDisease = new Timer(game.configuration().diseaseDuration());
+                    timeDisease.start();
+                    timeDisease.update(now);
+                    if(!timeDisease.isRunning()){
+                        this.diseaselevel--;
+                    }
+            }
+            if(isInvincible()){
+                if(timeInvincibility == null)
+                    timeInvincibility = new Timer(game.configuration().playerInvincibilityDuration());
+                    timeInvincibility.start();
+                    timeInvincibility.update(now);
+                    if(!timeInvincibility.isRunning()){
+                        this.setModified(true);
+                        this.invincible = false;
+                        timeInvincibility = null;
+                    }
+            }
         }
         moveRequested = false;
     }
@@ -121,6 +150,7 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
     public void take(PoisonedApple poisonedApple) {
         diseaselevel++;
         poisonedApple.remove();
+        timeDisease = null;
     }
 
     public void take(Key key) {
