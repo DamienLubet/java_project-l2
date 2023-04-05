@@ -70,37 +70,17 @@ public class Bee extends GameObject implements Movable{
     public void update(long now) {
         if (moveRequested) {
             if (canMove(direction)) {
-                doMoveRandom();
+                doMove(direction);
             }
         }
         moveRequested = false;
     }
 
-
-    public void doMoveRandom() {
-            // Générer un nombre aléatoire entre 0 et 3 inclusivement
-            int random = (int) (Math.random() * 4);
-            // Modifier la direction de l'abeille en fonction du nombre aléatoire
-            switch (random) {
-                case 0:
-                    direction = Direction.UP;
-                    break;
-                case 1:
-                    direction = Direction.DOWN;
-                    break;
-                case 2:
-                    direction = Direction.LEFT;
-                    break;
-                case 3:
-                    direction = Direction.RIGHT;
-                    break;
-
-            }
+    @Override
+    public void remove() {
+        super.remove();
 
     }
-
-
-
     @Override
     public String toString() {
         return "Bee";

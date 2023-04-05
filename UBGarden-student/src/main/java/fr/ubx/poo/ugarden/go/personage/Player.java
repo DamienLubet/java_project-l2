@@ -4,6 +4,7 @@
 
 package fr.ubx.poo.ugarden.go.personage;
 
+import fr.ubx.poo.ugarden.engine.Timer;
 import fr.ubx.poo.ugarden.game.Direction;
 import fr.ubx.poo.ugarden.game.Game;
 import fr.ubx.poo.ugarden.game.Position;
@@ -23,8 +24,8 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
     private int energy;
     private int lives;
     private int diseaselevel;
-
     private int nbKey;
+    private boolean gameWin = false;
     public int getLives() {
         return lives;
     }
@@ -32,6 +33,7 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
     public int getEnergy() { return energy;}
     public int getDiseaselevel() {return diseaselevel;}
     public int getNbKey() {return nbKey;}
+    public boolean getGameWin(){ return gameWin;}
 
     public Direction getDirection() {
         return direction;
@@ -44,24 +46,8 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         }
         moveRequested = true;
     }
-
-    public boolean gameWin(){
-        Position pos = this.getPosition();
-        Decor next = game.world().getGrid().get(pos);
-        if (next != null) {
-            Bonus bonus = next.getBonus();
-            if (bonus != null) {
-                if (bonus instanceof Princesse) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
     @Override
     public final boolean canMove(Direction direction) {
-        // TO UPDATE
-        // Vérifications so that the player can't go out of the grid
         Position nextPos = direction.nextPosition(getPosition());
         if (nextPos.x() < 0 || nextPos.x() >= game.world().getGrid().width()){
             return false;
@@ -76,7 +62,7 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         if(this.energy - next.energyConsumptionWalk() < 0){
             return false;
         }
-        this.energy = this.energy - next.energyConsumptionWalk();
+        this.energy = this.energy - this.diseaselevel * next.energyConsumptionWalk();
         return true;
     }
 
@@ -94,38 +80,43 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         this.direction = Direction.DOWN;
         this.lives = game.configuration().playerLives();
         this.energy = game.configuration().playerEnergy();
-        this.diseaselevel = 0;
+        this.diseaselevel = 1;
         this.nbKey = 0;
     }
 
     @Override
     public void take(Heart heart) {
         setLives(1);
-    System.out.println("I am taking the heart, I should do something ...");
+        if(this.getLives() > game.configuration().playerLives()){
+            this.lives = game.configuration().playerLives();
+        }
+        heart.remove();
     }
 
     public void take(Princesse princesse) {
-        System.out.println("I am saving the princess, I should do something ...");
+        gameWin = true;
     }
 
     public void take(Apple apple) {
-        System.out.println("I am eating an apple, I recover 50 energy ...");
+        this.energy = energy + game.configuration().energyBoost();
+        if (this.energy > game.configuration().playerEnergy()){
+            this.energy = game.configuration().playerEnergy();
+        }
+        apple.remove();
+
     }
 
     public void take(PoisonedApple poisonedApple) {
         diseaselevel++;
-        System.out.println("I am eating a poisoned apple, I should do something ...");
+        poisonedApple.remove();
+        //Timer time = new Timer(game.configuration().diseaseDuration());
+        //time.start();
     }
 
     public void take(Key key) {
         nbKey++;
-        System.out.println("I am taking the key, I can open the door ...");
+        key.remove();
     }
-    //public void kill(Bee bee){
-       // if(this.getPosition() == bee.getPosition()){
-       //     bee.takenBy(this);
-       // }
-   // }
     @Override
     public void doMove(Direction direction) {
         // This method is called only if the move is possible, do not check again

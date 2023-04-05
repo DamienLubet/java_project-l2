@@ -31,14 +31,13 @@ public class Game {
         bees = new ArrayList<>();
         for (Position pos : beesPositions) {
             bees.add(new Bee(this, pos));
-
         }
     }
 
 
     public Player getPlayer() {return this.player;}
 
-    public List<Bee> getBeeList() {
+    public ArrayList<Bee> getBeeList() {
         return bees;
     }
 

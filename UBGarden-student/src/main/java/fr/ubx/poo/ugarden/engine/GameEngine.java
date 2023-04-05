@@ -80,8 +80,7 @@ public final class GameEngine {
         }
 
         sprites.add(new SpritePlayer(layer, player));
-        List<Bee> beeList = game.getBeeList();
-        for (Bee bee : beeList) {
+        for (Bee bee : game.getBeeList()) {
             sprites.add(new SpriteBee(layer, bee));
         }
     }
@@ -129,8 +128,7 @@ public final class GameEngine {
             if (playerPos.equals(beePos)) {
                 // Collision detected
                 player.setLives(-1);
-                // on doit aussi supprimer l'abeille de la liste
-                System.out.println("ayayaye ça pique");
+                // delete bee in the list
             }
         }
 
@@ -179,7 +177,7 @@ public final class GameEngine {
             gameLoop.stop();
             showMessage("Perdu!", Color.RED);
         }
-        if (player.gameWin()) {
+        if (player.getGameWin()) {
             gameLoop.stop();
             showMessage("Victoire!", Color.BLUE);
         }
