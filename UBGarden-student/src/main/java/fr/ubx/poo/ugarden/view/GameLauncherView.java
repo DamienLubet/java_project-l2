@@ -43,7 +43,14 @@ public class GameLauncherView extends BorderPane {
         loadItem.setOnAction(e -> {
             File file = fileChooser.showOpenDialog(stage);
             if (file != null) {
-                // TODO
+                try{
+                    Reader in = new FileReader(file);
+                    Game game = GameLauncher.getInstance().load(in);
+                    GameEngine gameEngine = new GameEngine(game,stage);
+                    gameEngine.start();
+                } catch (IOException exc){
+                    throw new RuntimeException(exc);
+                }
                 System.err.println("[TODO] Not implemented");
             }
         });
