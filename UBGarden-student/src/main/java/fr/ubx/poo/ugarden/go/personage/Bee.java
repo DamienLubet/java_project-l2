@@ -4,6 +4,7 @@
 
 package fr.ubx.poo.ugarden.go.personage;
 
+import fr.ubx.poo.ugarden.engine.Timer;
 import fr.ubx.poo.ugarden.game.Direction;
 import fr.ubx.poo.ugarden.game.Game;
 import fr.ubx.poo.ugarden.game.Position;
@@ -19,14 +20,14 @@ import fr.ubx.poo.ugarden.go.decor.Tree;
 public class Bee extends GameObject implements Movable{
 
     private Direction direction;
-    private boolean moveRequested = true;
+    private Timer timeMove;
     private int lives;
 
     public int getLives() {
         return lives;
     }
 
-    public void setLives() { this.lives  -= 1; }
+    public void setLives(int l) { this.lives  += l; }
 
     public Bee(Game game, Position position) {
         super(game, position);
@@ -38,13 +39,6 @@ public class Bee extends GameObject implements Movable{
         return direction;
     }
 
-    public void requestMove(Direction direction) {
-        if (direction != this.direction) {
-            this.direction = direction;
-            setModified(true);
-        }
-        moveRequested = true;
-    }
 
     @Override
     public final boolean canMove(Direction direction) {
@@ -65,16 +59,29 @@ public class Bee extends GameObject implements Movable{
 
     @Override
     public void doMove(Direction direction) {
+        // This method is called only if the move is possible, do not check again
+        Position nextPos = direction.nextPosition(getPosition());
+        setPosition(nextPos);
     }
 
     public void update(long now) {
-        if (moveRequested) {
+    if(timeMove == null)
+        timeMove = new Timer(game.configuration().beeMoveFrequency());
+        timeMove.start();
+        timeMove.update(now);
+        if(!timeMove.isRunning()){
             if (canMove(direction)) {
                 doMove(direction);
+            } else {
+                Direction newDirection = Direction.random();
+                if (canMove(newDirection)) {
+                    direction = newDirection;
+                    doMove(direction);
+                }
             }
         }
-        moveRequested = false;
     }
+
 
     @Override
     public void remove() {

@@ -176,6 +176,11 @@ public final class GameEngine {
     private void update(long now) {
         player.update(now);
 
+        for (Bee bee : game.getBeeList()) {
+            bee.update(now);
+        }
+
+
         if (player.getLives() == 0) {
             gameLoop.stop();
             showMessage("Perdu!", Color.RED);
