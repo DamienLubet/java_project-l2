@@ -59,12 +59,4 @@ public class GameLauncher {
         world.put(1, level);
         return game;
     }
-
-
-    public Game load(Reader reader) throws IOException {
-        Properties emptyConfig = new Properties();
-        MapLevel map = new MapString().load(reader.toString());
-        return new Game(load().world(), getConfiguration(emptyConfig),map.getPlayerPosition(),map.getBeesPositions());
-    }
-
 }

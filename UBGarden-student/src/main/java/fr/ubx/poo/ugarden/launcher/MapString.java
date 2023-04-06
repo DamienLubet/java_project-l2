@@ -1,6 +1,12 @@
 package fr.ubx.poo.ugarden.launcher;
 
 
+import fr.ubx.poo.ugarden.game.Game;
+
+import java.io.IOException;
+import java.io.Reader;
+import java.util.Properties;
+
 public class MapString implements MapRepo {
 
     final char EOL = 'x';
@@ -35,5 +41,6 @@ public class MapString implements MapRepo {
         return mapLevel;
 
     }
+
 
 }
