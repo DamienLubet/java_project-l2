@@ -75,6 +75,23 @@ public class Level implements Map {
                         decors.put(position, new Carrots(position));
                         break;
                     }
+                    case DoorNextOpened:
+                    case DoorPrevOpened: {
+                        Door doorOpened = new Door(position);
+                        doorOpened.setOpenedToTrue();
+                        decors.put(position, doorOpened);
+                        break;
+                    }
+                    case DoorNextClosed:
+                        Door doorClose = new Door(position);
+                        decors.put(position, doorClose);
+                        break;
+                    case Key: {
+                        Decor grass = new Grass(position);
+                        grass.setBonus(new Key(position, grass));
+                        decors.put(position, grass);
+                        break;
+                    }
                     default:
                         throw new RuntimeException("EntityCode " + mapEntity.name() + " not processed");
                 }

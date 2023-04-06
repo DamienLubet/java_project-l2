@@ -14,6 +14,7 @@ import fr.ubx.poo.ugarden.go.TakeVisitor;
 import fr.ubx.poo.ugarden.go.WalkVisitor;
 import fr.ubx.poo.ugarden.go.decor.Decor;
 import fr.ubx.poo.ugarden.go.bonus.*;
+import fr.ubx.poo.ugarden.go.decor.Door;
 import fr.ubx.poo.ugarden.go.decor.Flowers;
 import fr.ubx.poo.ugarden.go.decor.Tree;
 
@@ -69,6 +70,14 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         if (next instanceof Tree || next instanceof Flowers){
             return false;
         }
+        if(next instanceof Door && !((Door) next).getOpened()){
+            if(this.nbKey >= 1){
+                this.nbKey--;
+                ((Door) next).setOpenedToTrue();
+
+            }
+            return false;
+            }
         if(this.energy - this.diseaselevel * next.energyConsumptionWalk() < 0){
             return false;
         }

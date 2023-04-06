@@ -2,10 +2,7 @@ package fr.ubx.poo.ugarden.launcher;
 
 import fr.ubx.poo.ugarden.game.*;
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
-import java.io.Reader;
+import java.io.*;
 import java.util.List;
 import java.util.Properties;
 

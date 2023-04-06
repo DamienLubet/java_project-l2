@@ -36,6 +36,14 @@ public final class SpriteFactory {
             return new Sprite(layer, factory.get(FLOWERS), gameObject);
         if (gameObject instanceof Carrots)
             return new Sprite(layer, factory.get(CARROTS), gameObject);
+        if (gameObject instanceof Door){
+            boolean isOpen = ((Door) gameObject).getOpened();
+            if(isOpen){
+                return new Sprite(layer, factory.get(DOOR_OPENED), gameObject);
+            } else {
+                return new Sprite(layer, factory.get(DOOR_CLOSED), gameObject);
+            }
+        }
 
 
 

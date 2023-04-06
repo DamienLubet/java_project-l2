@@ -20,7 +20,6 @@ public class Game {
     private final Player player;
 
     private final ArrayList bees;
-
     private boolean switchLevelRequested = false;
     private int switchLevel;
 
