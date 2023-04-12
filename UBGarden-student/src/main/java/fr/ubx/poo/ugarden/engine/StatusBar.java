@@ -47,7 +47,7 @@ public class StatusBar {
         HBox energyStatus = statusGroup(ImageResourceFactory.getInstance().get(ImageResource.ENERGY), energy);
         HBox diseaseLevelStatus = statusGroup(ImageResourceFactory.getInstance().get(ImageResource.POISONED_APPLE), diseaseLevel);
 
-        status.setSpacing(40.0);
+        status.setSpacing(20.0);
         status.getChildren().addAll(livesStatus, diseaseLevelStatus, keysStatus, energyStatus);
 
         HBox hBox = new HBox();

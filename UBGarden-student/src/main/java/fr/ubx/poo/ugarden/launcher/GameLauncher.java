@@ -61,17 +61,16 @@ public class GameLauncher {
     }
 
     public Game loadFromFile(File in) throws IOException {
-
         Properties properties = new Properties();
         Reader reader = null;
-
         Game game;
+
         try {
             reader = new FileReader(in);
             properties.load(reader);
             System.out.println(properties);
             int numberOfLevels = Integer.parseInt(properties.getProperty("levels"));
-            List<MapLevel> mapLevel = new ArrayList<>();
+            //List<MapLevel> mapLevels = new ArrayList<>();
             boolean compression = Boolean.parseBoolean(properties.getProperty("compression"));
             MapLevel level;
                 if (!compression) {
@@ -79,13 +78,18 @@ public class GameLauncher {
                 } else {
                     level = loadRLE(properties.getProperty("level1"));
                 }
+
+           // for(int i=1;i<=numberOfLevels;i++){
+             //   MapLevel currentLevel = loadString(properties.getProperty("level"+ Integer.toString(i)));
+              //  mapLevels.add(currentLevel);
+            //}
             WorldLevels world = new WorldLevels(numberOfLevels);
             Position playerPosition = level.getPlayerPosition();
             List<Position> beePositions = level.getBeesPositions();
             Configuration configuration = getConfiguration(properties);
             game = new Game(world, configuration, playerPosition, beePositions);
-            Map levell = new Level(game, 1, level);
-            world.put(1, levell);
+            Map level2 = new Level(game, 1, level);
+            world.put(1, level2);
 
 
         } catch (IOException e) {
@@ -93,6 +97,7 @@ public class GameLauncher {
         } catch (NumberFormatException e) {
             throw new RuntimeException(e);
         }
+
         return game;
     }
 

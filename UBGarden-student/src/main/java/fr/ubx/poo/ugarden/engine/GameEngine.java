@@ -119,6 +119,7 @@ public final class GameEngine {
         }
     }
 
+
     private void checkCollision(long now) {
         // Check a collision between a bee and the player
         // Get player position
