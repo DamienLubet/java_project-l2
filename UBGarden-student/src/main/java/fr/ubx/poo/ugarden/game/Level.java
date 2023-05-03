@@ -142,4 +142,8 @@ public class Level implements Map {
     public int getWidth() {
         return width;
     }
+
+    public MapLevel mapLevel() {
+        return entities;
+    }
 }

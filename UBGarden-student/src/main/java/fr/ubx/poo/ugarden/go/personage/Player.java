@@ -90,6 +90,13 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
             if (canMove(direction)) {
                 doMove(direction);
                 timeEnergy = null;
+                Decor door = game.world().getGrid().get(getPosition());
+                if(door instanceof Door){
+                    System.out.println(this.getPosition());
+                    if (this.getPosition() == door.getPosition()){
+                        game.requestSwitchLevel(game.world().currentLevel()+1);
+                    }
+                }
             }
         }else{
             if(timeEnergy == null)

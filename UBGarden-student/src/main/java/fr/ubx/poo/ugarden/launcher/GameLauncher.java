@@ -70,34 +70,31 @@ public class GameLauncher {
             properties.load(reader);
             System.out.println(properties);
             int numberOfLevels = Integer.parseInt(properties.getProperty("levels"));
-            //List<MapLevel> mapLevels = new ArrayList<>();
+            List<MapLevel> mapLevels = new ArrayList<>();
             boolean compression = Boolean.parseBoolean(properties.getProperty("compression"));
             MapLevel level;
+            for (int i = 1; i <= numberOfLevels; i++) {
                 if (!compression) {
-                    level = loadString(properties.getProperty("level1"));
+                    level = loadString(properties.getProperty("level" + Integer.toString(i)));
+                    mapLevels.add(level);
                 } else {
-                    level = loadRLE(properties.getProperty("level1"));
+                    level = loadRLE(properties.getProperty("level" + Integer.toString(i)));
+                    mapLevels.add(level);
                 }
+            }
+                WorldLevels world = new WorldLevels(numberOfLevels);
+                Position playerPosition = mapLevels.get(0).getPlayerPosition();
+                List<Position> beePositions = mapLevels.get(0).getBeesPositions();
+                Configuration configuration = getConfiguration(properties);
+                game = new Game(world, configuration, playerPosition, beePositions);
+                Map level2 = new Level(game, 1, mapLevels.get(0));
+                world.put(1, level2);
 
-           // for(int i=1;i<=numberOfLevels;i++){
-             //   MapLevel currentLevel = loadString(properties.getProperty("level"+ Integer.toString(i)));
-              //  mapLevels.add(currentLevel);
-            //}
-            WorldLevels world = new WorldLevels(numberOfLevels);
-            Position playerPosition = level.getPlayerPosition();
-            List<Position> beePositions = level.getBeesPositions();
-            Configuration configuration = getConfiguration(properties);
-            game = new Game(world, configuration, playerPosition, beePositions);
-            Map level2 = new Level(game, 1, level);
-            world.put(1, level2);
-
-
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        } catch (NumberFormatException e) {
-            throw new RuntimeException(e);
-        }
-
+            } catch(IOException e){
+                throw new RuntimeException(e);
+            } catch(NumberFormatException e){
+                throw new RuntimeException(e);
+            }
         return game;
     }
 

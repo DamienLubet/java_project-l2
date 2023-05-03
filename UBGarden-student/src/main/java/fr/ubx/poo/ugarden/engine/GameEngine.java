@@ -6,10 +6,13 @@ package fr.ubx.poo.ugarden.engine;
 
 import fr.ubx.poo.ugarden.game.Direction;
 import fr.ubx.poo.ugarden.game.Game;
+import fr.ubx.poo.ugarden.game.Map;
 import fr.ubx.poo.ugarden.game.Position;
+import fr.ubx.poo.ugarden.go.decor.Decor;
 import fr.ubx.poo.ugarden.go.decor.Door;
 import fr.ubx.poo.ugarden.go.personage.Bee;
 import fr.ubx.poo.ugarden.go.personage.Player;
+import fr.ubx.poo.ugarden.launcher.MapEntity;
 import fr.ubx.poo.ugarden.view.*;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
@@ -110,13 +113,30 @@ public final class GameEngine {
     private void checkLevel() {
         if (game.isSwitchLevelRequested()) {
             // Find the new level to switch to
+            int nextLevel = game.world().currentLevel() + 1;
             // clear all sprites
+            cleanupSprites();
+            stage.close();
             // change the current level
+            game.world().setCurrentLevel(nextLevel);
             // Find the position of the door to reach
+            Map level = game.world().getGrid(nextLevel);
+            Position doorPosition = null;
+            for(int i = 0; i < level.height(); i++) {
+                for (int j = 0; j < level.width(); j++) {
+                    Decor decor = level.get(new Position(nextLevel, i, j));
+                    if (decor instanceof Door) {
+                        doorPosition = new Position(nextLevel, i, j);
+                    }
+                }
+            }
             // Set the position of the player
-            // stage.close();
-            // initialize();
+            game.getPlayer().setPosition(doorPosition);
+
+            game.clearSwitchLevel();
+            initialize();
         }
+
     }
 
 

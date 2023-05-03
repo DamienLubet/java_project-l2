@@ -11,11 +11,16 @@ public class SpriteDoor extends Sprite{
     public SpriteDoor(Pane layer, GameObject gameObject) {
         super(layer, null, gameObject);
     }
+
     @Override
     public void updateImage() {
         Door door = (Door) getGameObject();
         Image image = getImage();
-        setImage(image);
+        if(door.getOpened()) {
+            setImage(image);
+        }else{
+            setImage(image);
+        }
     }
 
     private Image getImage() {
