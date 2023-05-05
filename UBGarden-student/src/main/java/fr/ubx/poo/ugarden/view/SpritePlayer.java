@@ -16,15 +16,12 @@ public class SpritePlayer extends Sprite {
 
     public SpritePlayer(Pane layer, Player player) {
         super(layer, null, player);
-
-
         updateImage();
     }
 
     @Override
     public void updateImage() {
         Player player = (Player) getGameObject();
-
         Image image = getImage(player.getDirection());
 
         if(player.isInvincible()){

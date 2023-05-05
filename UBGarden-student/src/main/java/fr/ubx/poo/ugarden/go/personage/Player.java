@@ -5,9 +5,7 @@
 package fr.ubx.poo.ugarden.go.personage;
 
 import fr.ubx.poo.ugarden.engine.Timer;
-import fr.ubx.poo.ugarden.game.Direction;
-import fr.ubx.poo.ugarden.game.Game;
-import fr.ubx.poo.ugarden.game.Position;
+import fr.ubx.poo.ugarden.game.*;
 import fr.ubx.poo.ugarden.go.GameObject;
 import fr.ubx.poo.ugarden.go.Movable;
 import fr.ubx.poo.ugarden.go.TakeVisitor;
@@ -17,6 +15,7 @@ import fr.ubx.poo.ugarden.go.bonus.*;
 import fr.ubx.poo.ugarden.go.decor.Door;
 import fr.ubx.poo.ugarden.go.decor.Flowers;
 import fr.ubx.poo.ugarden.go.decor.Tree;
+import fr.ubx.poo.ugarden.launcher.MapEntity;
 
 public class Player extends GameObject implements Movable, TakeVisitor, WalkVisitor {
 
@@ -74,7 +73,8 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
             if(this.nbKey >= 1){
                 this.nbKey--;
                 ((Door) next).setOpenedToTrue();
-
+                Level level = (Level) game.world().getGrid();
+                level.mapLevel().set(this.getPosition().x(), this.getPosition().y(), MapEntity.DoorNextOpened);
             }
             return false;
             }
@@ -85,19 +85,44 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         return true;
     }
 
+    private boolean prevLevel() {
+        Decor door = game.world().getGrid().get(getPosition());
+        if (door instanceof Door) {
+            Level level = (Level) game.world().getGrid();
+            MapEntity entity = level.mapLevel().get(this.getPosition().x(), this.getPosition().y());
+            if (entity == MapEntity.DoorPrevOpened) {
+                setModified(true);
+                return true;
+            }
+        }
+        return false;
+    }
 
+    private boolean nextLevel() {
+        Decor door = game.world().getGrid().get(getPosition());
+        if (door instanceof Door) {
+            Level level = (Level) game.world().getGrid();
+            MapEntity entity = level.mapLevel().get(this.getPosition().x(), this.getPosition().y());
+            if (entity == MapEntity.DoorNextClosed) {
+                setModified(true);
+                return true;
+            }
+        }
+        return false;
+    }
 
     public void update(long now) {
+
         if (moveRequested) {
             if (canMove(direction)) {
                 doMove(direction);
                 timeEnergy = null;
             }
-            Decor door = game.world().getGrid().get(getPosition());
-            if(door instanceof Door){
-                if (this.getPosition().equals(door.getPosition())){
-                    game.requestSwitchLevel(game.world().currentLevel()+1);
-                }
+            if(prevLevel()){
+                game.requestSwitchLevel(game.world().currentLevel()-1);
+            }
+            if(nextLevel()){
+                game.requestSwitchLevel(game.world().currentLevel()+1);
             }
         }else{
             if(timeEnergy == null)

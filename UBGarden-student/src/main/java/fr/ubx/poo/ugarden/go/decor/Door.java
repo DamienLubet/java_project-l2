@@ -1,6 +1,8 @@
 package fr.ubx.poo.ugarden.go.decor;
 
+import fr.ubx.poo.ugarden.game.Level;
 import fr.ubx.poo.ugarden.game.Position;
+import fr.ubx.poo.ugarden.launcher.MapEntity;
 
 public class Door extends Decor{
     private boolean isOpened = false;

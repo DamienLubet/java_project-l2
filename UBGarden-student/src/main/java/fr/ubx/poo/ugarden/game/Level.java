@@ -77,17 +77,20 @@ public class Level implements Map {
                         decors.put(position, new Carrots(position));
                         break;
                     }
-                    case DoorNextOpened:
+                    case DoorNextClosed:{
+                        Door doorClose = new Door(position);
+                        decors.put(position, doorClose);
+                        if (doorClose.getOpened()){
+                            entities.set(i, j, MapEntity.DoorNextOpened);
+                        }
+                        break;}
                     case DoorPrevOpened: {
                         Door doorOpened = new Door(position);
                         doorOpened.setOpenedToTrue();
                         decors.put(position, doorOpened);
                         break;
                     }
-                    case DoorNextClosed:
-                        Door doorClose = new Door(position);
-                        decors.put(position, doorClose);
-                        break;
+
                     case Key: {
                         Decor grass = new Grass(position);
                         grass.setBonus(new Key(position, grass));
@@ -149,4 +152,15 @@ public class Level implements Map {
         return entities;
     }
 
+    public Position doorToReach() {
+        for (int i = 0; i < this.width; i++)
+            for (int j = 0; j < this.height; j++) {
+                Position position = new Position(level, i, j);
+                MapEntity mapEntity = entities.get(i, j);
+                if (mapEntity == MapEntity.DoorPrevOpened || mapEntity == MapEntity.DoorNextClosed) {
+                    return position;
+                }
+            }
+        return null;
+    }
 }

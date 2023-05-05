@@ -4,10 +4,8 @@
 
 package fr.ubx.poo.ugarden.engine;
 
-import fr.ubx.poo.ugarden.game.Direction;
-import fr.ubx.poo.ugarden.game.Game;
+import fr.ubx.poo.ugarden.game.*;
 import fr.ubx.poo.ugarden.game.Map;
-import fr.ubx.poo.ugarden.game.Position;
 import fr.ubx.poo.ugarden.go.decor.Decor;
 import fr.ubx.poo.ugarden.go.decor.Door;
 import fr.ubx.poo.ugarden.go.personage.Bee;
@@ -82,7 +80,6 @@ public final class GameEngine {
                 bonus.setModified(true);
             }
         }
-
         sprites.add(new SpritePlayer(layer, player));
         for (Bee bee : game.getBeeList()) {
             sprites.add(new SpriteBee(layer, bee));
@@ -115,28 +112,22 @@ public final class GameEngine {
             // Find the new level to switch to
             int nextLevel = game.getSwitchLevel();
             // clear all sprites
-            sprites.forEach(sprite -> {
-                cleanUpSprites.clear();
-                });
+            sprites.clear();
             // change the current level
             game.world().setCurrentLevel(game.getSwitchLevel());
             // Find the position of the door to reach
-            Map level = game.world().getGrid(nextLevel);
-
-            for(int i = 0; i < level.height(); i++) {
-                for (int j = 0; j < level.width(); j++) {
-                    Decor decor = level.get(new Position(nextLevel, i, j));
-                    if (decor instanceof Door) {
-                        Position doorPosition = new Position(nextLevel, i, j);
-                        this.game.getPlayer().setPosition(doorPosition);
-                    }
-                }
-            }
-            // Set the position of the player
-
-
-            initialize();
+            Level level = (Level) game.world().getGrid(nextLevel);
             game.clearSwitchLevel();
+            if(level == null){
+                throw new RuntimeException("Don't have a new level");
+            }
+            Position door = level.doorToReach();
+
+            // Set the position of the player
+            this.game.getPlayer().setPosition(door);
+            initialize();
+
+
         }
     }
 
