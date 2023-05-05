@@ -6,6 +6,7 @@ import fr.ubx.poo.ugarden.go.decor.Flowers;
 import fr.ubx.poo.ugarden.go.decor.ground.Grass;
 import fr.ubx.poo.ugarden.go.decor.*;
 import fr.ubx.poo.ugarden.go.decor.ground.Land;
+import fr.ubx.poo.ugarden.go.personage.Bee;
 import fr.ubx.poo.ugarden.launcher.MapEntity;
 import fr.ubx.poo.ugarden.launcher.MapLevel;
 
@@ -27,12 +28,13 @@ public class Level implements Map {
         this.entities = entities;
         this.width = entities.width();
         this.height = entities.height();
-
         for (int i = 0; i < width; i++)
             for (int j = 0; j < height; j++) {
                 Position position = new Position(level, i, j);
                 MapEntity mapEntity = entities.get(i, j);
                 switch (mapEntity) {
+                    case Bee:
+
                     case Grass:
                         decors.put(position, new Grass(position));
                         break;
@@ -146,4 +148,5 @@ public class Level implements Map {
     public MapLevel mapLevel() {
         return entities;
     }
+
 }

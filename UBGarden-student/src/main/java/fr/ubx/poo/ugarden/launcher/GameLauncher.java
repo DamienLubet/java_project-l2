@@ -87,8 +87,11 @@ public class GameLauncher {
                 List<Position> beePositions = mapLevels.get(0).getBeesPositions();
                 Configuration configuration = getConfiguration(properties);
                 game = new Game(world, configuration, playerPosition, beePositions);
-                Map level2 = new Level(game, 1, mapLevels.get(0));
-                world.put(1, level2);
+            mapLevels.forEach(mapLevel -> {
+                int levelNumber = mapLevels.indexOf(mapLevel) + 1;
+                Level level2 = new Level(game, levelNumber, mapLevel);
+                world.put(levelNumber, level2);
+            });
 
             } catch(IOException e){
                 throw new RuntimeException(e);

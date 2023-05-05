@@ -7,6 +7,7 @@ import fr.ubx.poo.ugarden.go.decor.ground.Carrots;
 import fr.ubx.poo.ugarden.go.decor.Flowers;
 import fr.ubx.poo.ugarden.go.decor.ground.Grass;
 import fr.ubx.poo.ugarden.go.decor.ground.Land;
+import fr.ubx.poo.ugarden.go.personage.Bee;
 import javafx.scene.layout.Pane;
 
 import static fr.ubx.poo.ugarden.view.ImageResource.*;
@@ -38,6 +39,9 @@ public final class SpriteFactory {
             return new Sprite(layer, factory.get(CARROTS), gameObject);
         if (gameObject instanceof Door){
             return new SpriteDoor(layer, gameObject);
+        }
+        if (gameObject instanceof Bee){
+            return new SpriteBee(layer, (Bee) gameObject);
         }
 
 

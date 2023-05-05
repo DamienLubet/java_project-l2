@@ -85,17 +85,18 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         return true;
     }
 
+
+
     public void update(long now) {
         if (moveRequested) {
             if (canMove(direction)) {
                 doMove(direction);
                 timeEnergy = null;
-                Decor door = game.world().getGrid().get(getPosition());
-                if(door instanceof Door){
-                    System.out.println(this.getPosition());
-                    if (this.getPosition() == door.getPosition()){
-                        game.requestSwitchLevel(game.world().currentLevel()+1);
-                    }
+            }
+            Decor door = game.world().getGrid().get(getPosition());
+            if(door instanceof Door){
+                if (this.getPosition().equals(door.getPosition())){
+                    game.requestSwitchLevel(game.world().currentLevel()+1);
                 }
             }
         }else{
@@ -181,7 +182,6 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         setPosition(nextPos);
         if (next != null)
             next.takenBy(this);
-
     }
 
     @Override

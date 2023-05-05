@@ -113,30 +113,31 @@ public final class GameEngine {
     private void checkLevel() {
         if (game.isSwitchLevelRequested()) {
             // Find the new level to switch to
-            int nextLevel = game.world().currentLevel() + 1;
+            int nextLevel = game.getSwitchLevel();
             // clear all sprites
-            cleanupSprites();
-            stage.close();
+            sprites.forEach(sprite -> {
+                cleanUpSprites.clear();
+                });
             // change the current level
-            game.world().setCurrentLevel(nextLevel);
+            game.world().setCurrentLevel(game.getSwitchLevel());
             // Find the position of the door to reach
             Map level = game.world().getGrid(nextLevel);
-            Position doorPosition = null;
+
             for(int i = 0; i < level.height(); i++) {
                 for (int j = 0; j < level.width(); j++) {
                     Decor decor = level.get(new Position(nextLevel, i, j));
                     if (decor instanceof Door) {
-                        doorPosition = new Position(nextLevel, i, j);
+                        Position doorPosition = new Position(nextLevel, i, j);
+                        this.game.getPlayer().setPosition(doorPosition);
                     }
                 }
             }
             // Set the position of the player
-            game.getPlayer().setPosition(doorPosition);
 
-            game.clearSwitchLevel();
+
             initialize();
+            game.clearSwitchLevel();
         }
-
     }
 
 

@@ -33,8 +33,8 @@ public class Game {
         }
     }
 
-
     public Player getPlayer() {return this.player;}
+
 
     public ArrayList<Bee> getBeeList() {
         return bees;
@@ -56,6 +56,7 @@ public class Game {
     public void requestSwitchLevel(int level) {
         this.switchLevel = level;
         switchLevelRequested = true;
+
     }
 
     public void clearSwitchLevel() {

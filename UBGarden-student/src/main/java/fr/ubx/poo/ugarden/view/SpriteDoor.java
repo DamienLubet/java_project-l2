@@ -9,7 +9,9 @@ import javafx.scene.layout.Pane;
 
 public class SpriteDoor extends Sprite{
     public SpriteDoor(Pane layer, GameObject gameObject) {
+
         super(layer, null, gameObject);
+        updateImage();
     }
 
     @Override

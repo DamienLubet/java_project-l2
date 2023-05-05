@@ -57,10 +57,9 @@ public class MapLevel {
         for (int i = 0; i < width; i++)
             for (int j = 0; j < height; j++)
                 if (grid[j][i] == Bee) {
-                    if (beesPositions == null) // a changer aprés
+                    if (beesPositions == null) // a changer après
                         throw new RuntimeException("Multiple definition of bee");
-                    set(i, j, Grass);
-                    // Bee can be only on level 1
+
                     beesPositions.add(new Position(1,i,j));
                 }
         return beesPositions;

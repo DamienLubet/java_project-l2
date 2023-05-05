@@ -8,7 +8,10 @@ public class Door extends Decor{
         super(position);
     }
 
-    public void setOpenedToTrue(){ this.isOpened = true;}
-    public boolean getOpened() {return this.isOpened;}
+    public void setOpenedToTrue(){
+        this.isOpened = true;
+        this.setModified(true);
+    }
+    public boolean getOpened() { return this.isOpened;}
 
 }
