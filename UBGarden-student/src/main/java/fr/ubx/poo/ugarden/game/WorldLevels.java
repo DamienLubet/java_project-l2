@@ -1,6 +1,10 @@
 package fr.ubx.poo.ugarden.game;
 
 
+import fr.ubx.poo.ugarden.go.personage.Bee;
+import fr.ubx.poo.ugarden.launcher.MapEntity;
+import fr.ubx.poo.ugarden.launcher.MapLevel;
+
 import java.util.*;
 
 public class WorldLevels implements World {

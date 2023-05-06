@@ -90,7 +90,6 @@ public class Level implements Map {
                         decors.put(position, doorOpened);
                         break;
                     }
-
                     case Key: {
                         Decor grass = new Grass(position);
                         grass.setBonus(new Key(position, grass));
@@ -157,7 +156,7 @@ public class Level implements Map {
             for (int j = 0; j < this.height; j++) {
                 Position position = new Position(level, i, j);
                 MapEntity mapEntity = entities.get(i, j);
-                if (mapEntity == MapEntity.DoorPrevOpened || mapEntity == MapEntity.DoorNextClosed) {
+                if (mapEntity == MapEntity.DoorPrevOpened || mapEntity == MapEntity.DoorNextOpened) {
                     return position;
                 }
             }

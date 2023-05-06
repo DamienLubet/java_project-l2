@@ -122,12 +122,10 @@ public final class GameEngine {
                 throw new RuntimeException("Don't have a new level");
             }
             Position door = level.doorToReach();
-
-            // Set the position of the player
+            // Set the position of the player and the bees
             this.game.getPlayer().setPosition(door);
+            game.setBeeList();
             initialize();
-
-
         }
     }
 
@@ -145,7 +143,7 @@ public final class GameEngine {
                     // Collision detected
                     player.setLives(-1);
                     player.setModified(true);
-                    player.setInvincibilitytoTrue();
+                    player.setInvincibilityToTrue();
                     // delete bee in the list
                     bee.remove();
                     game.getBeeList().remove(bee);

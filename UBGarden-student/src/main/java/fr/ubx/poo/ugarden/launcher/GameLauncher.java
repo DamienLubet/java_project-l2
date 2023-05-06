@@ -48,8 +48,7 @@ public class GameLauncher {
         Position playerPosition = mapLevel.getPlayerPosition();
         if (playerPosition == null)
             throw new RuntimeException("Player not found");
-
-        List<Position> beePositions = mapLevel.getBeesPositions();
+        List<Position> beePositions = mapLevel.getBeesPositions(1);
         if (beePositions == null)
             throw new RuntimeException("Bee not found");
         Configuration configuration = getConfiguration(emptyConfig);
@@ -64,27 +63,27 @@ public class GameLauncher {
         Properties properties = new Properties();
         Reader reader = null;
         Game game;
-
         try {
             reader = new FileReader(in);
             properties.load(reader);
-            System.out.println(properties);
             int numberOfLevels = Integer.parseInt(properties.getProperty("levels"));
             List<MapLevel> mapLevels = new ArrayList<>();
             boolean compression = Boolean.parseBoolean(properties.getProperty("compression"));
             MapLevel level;
             for (int i = 1; i <= numberOfLevels; i++) {
                 if (!compression) {
-                    level = loadString(properties.getProperty("level" + Integer.toString(i)));
+                    MapRepoString mapRepoString = new MapRepoString();
+                    level = mapRepoString.load(properties.getProperty("level" + Integer.toString(i)));
                     mapLevels.add(level);
                 } else {
-                    level = loadRLE(properties.getProperty("level" + Integer.toString(i)));
+                    MapRepoRLE mapRepoRLE = new MapRepoRLE();
+                    level = mapRepoRLE.load(properties.getProperty("level" + Integer.toString(i)));
                     mapLevels.add(level);
                 }
             }
                 WorldLevels world = new WorldLevels(numberOfLevels);
                 Position playerPosition = mapLevels.get(0).getPlayerPosition();
-                List<Position> beePositions = mapLevels.get(0).getBeesPositions();
+                List<Position> beePositions = mapLevels.get(0).getBeesPositions(1);
                 Configuration configuration = getConfiguration(properties);
                 game = new Game(world, configuration, playerPosition, beePositions);
             mapLevels.forEach(mapLevel -> {
@@ -100,7 +99,6 @@ public class GameLauncher {
             }
         return game;
     }
-
 
     public MapLevel loadString(String name){
         int width;
@@ -129,33 +127,5 @@ public class GameLauncher {
             throw new MapException("Missing EOL at the end of the string");
         }
         return grid;
-    }
-
-    public MapLevel loadRLE(String string){
-        String[] interString = string.split("x"); // Split le string dans interString[] en enlevant les x
-        int height = interString.length;
-        // Décompresse chaque partie splitée de interString, puis l'ajoute dans decompressedString en rajoutant un x ensuite
-        StringBuilder decompressedString = new StringBuilder();
-        for (int i = 0; i < height; i++) {
-            String s = interString[i];
-            int tempWidth = s.length(); //Prends la taille de la ligne actuelle
-            for (int j = 0; j < tempWidth; j++) {
-                char c = s.charAt(j);
-                if (Character.isDigit(c)) { // Test si c est un chiffre
-                    int count = Character.getNumericValue(c);
-                    char prevChar = decompressedString.charAt(decompressedString.length() - 1);
-                    decompressedString.append(String.valueOf(prevChar).repeat(Math.max(0, count - 1))); // Ajoute le character précédent le chiffre autant de fois que le chiffre le demande
-                } else {
-                    decompressedString.append(c);
-                }
-            }
-            if (i < height - 1) { //Ajout de x en fin de ligne
-                decompressedString.append('x');
-            }
-        }
-        decompressedString.append('x'); // Ajout de x à la fin du string
-        String str = decompressedString.toString();
-        MapLevel level = loadString(str);
-        return level;
     }
 }

@@ -18,37 +18,31 @@ import fr.ubx.poo.ugarden.go.decor.Tree;
 import fr.ubx.poo.ugarden.launcher.MapEntity;
 
 public class Player extends GameObject implements Movable, TakeVisitor, WalkVisitor {
-
     private Direction direction;
-    private boolean moveRequested = true;
+    private boolean moveRequested = false;
     private int energy;
-    private Timer timeEnergy;
+
     private int lives;
     private int diseaselevel;
+    private int nbKey;
+    private Timer timeEnergy;
     private Timer timeDisease;
     private Timer timeInvincibility;
     private boolean invincible = false;
-    private int nbKey;
+
     private boolean gameWin = false;
 
-    public void setInvincibilitytoTrue(){ this.invincible = true;}
-    public boolean isInvincible() {
-        return invincible;
+
+    public Player(Game game, Position position) {
+        super(game, position);
+        this.direction = Direction.DOWN;
+        this.lives = game.configuration().playerLives();
+        this.energy = game.configuration().playerEnergy();
+        this.diseaselevel = 1;
+        this.nbKey = 0;
     }
 
-    public int getLives() {
-        return lives;
-    }
-    public void setLives(int l) { this.lives += l; }
-    public int getEnergy() { return energy;}
-    public int getDiseaselevel() {return diseaselevel;}
-    public int getNbKey() {return nbKey;}
-    public boolean getGameWin(){ return gameWin;}
-
-    public Direction getDirection() {
-        return direction;
-    }
-
+    //Movable function
     public void requestMove(Direction direction) {
         if (direction != this.direction) {
             this.direction = direction;
@@ -66,18 +60,12 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
             return false;
         }
         Decor next = game.world().getGrid().get(nextPos);
-        if (next instanceof Tree || next instanceof Flowers){
+        if (!next.walkableBy(this)){
+            if(next instanceof Door){
+                openDoor((Door) next);
+            }
             return false;
         }
-        if(next instanceof Door && !((Door) next).getOpened()){
-            if(this.nbKey >= 1){
-                this.nbKey--;
-                ((Door) next).setOpenedToTrue();
-                Level level = (Level) game.world().getGrid();
-                level.mapLevel().set(this.getPosition().x(), this.getPosition().y(), MapEntity.DoorNextOpened);
-            }
-            return false;
-            }
         if(this.energy - this.diseaselevel * next.energyConsumptionWalk() < 0){
             return false;
         }
@@ -85,44 +73,47 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         return true;
     }
 
-    private boolean prevLevel() {
+
+
+    @Override
+    public void doMove(Direction direction) {
+        // This method is called only if the move is possible, do not check again
+        Position nextPos = direction.nextPosition(getPosition());
+        Decor next = game.world().getGrid().get(nextPos);
+        setPosition(nextPos);
+        if (next != null)
+            next.takenBy(this);
+    }
+
+    public void openDoor(Door door){
+        if(this.nbKey >= 1){
+            this.nbKey--;
+            door.setOpenedToTrue();
+            Level level = (Level) game.world().getGrid();
+            level.mapLevel().set(door.getPosition().x(), door.getPosition().y(), MapEntity.DoorNextOpened);
+        }
+    }
+    //Go to the nextLevel when the Player reach a Door
+    private void reachDoor() {
         Decor door = game.world().getGrid().get(getPosition());
         if (door instanceof Door) {
             Level level = (Level) game.world().getGrid();
             MapEntity entity = level.mapLevel().get(this.getPosition().x(), this.getPosition().y());
             if (entity == MapEntity.DoorPrevOpened) {
-                setModified(true);
-                return true;
+                game.requestSwitchLevel(game.world().currentLevel() -1);
+            }
+            else{
+                game.requestSwitchLevel(game.world().currentLevel() + 1);
             }
         }
-        return false;
-    }
-
-    private boolean nextLevel() {
-        Decor door = game.world().getGrid().get(getPosition());
-        if (door instanceof Door) {
-            Level level = (Level) game.world().getGrid();
-            MapEntity entity = level.mapLevel().get(this.getPosition().x(), this.getPosition().y());
-            if (entity == MapEntity.DoorNextClosed) {
-                setModified(true);
-                return true;
-            }
-        }
-        return false;
     }
 
     public void update(long now) {
-
         if (moveRequested) {
             if (canMove(direction)) {
                 doMove(direction);
                 timeEnergy = null;
-            }
-            if(prevLevel()){
-                game.requestSwitchLevel(game.world().currentLevel()-1);
-            }
-            if(nextLevel()){
-                game.requestSwitchLevel(game.world().currentLevel()+1);
+                reachDoor();
             }
         }else{
             if(timeEnergy == null)
@@ -158,15 +149,7 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         moveRequested = false;
     }
 
-    public Player(Game game, Position position) {
-        super(game, position);
-        this.direction = Direction.DOWN;
-        this.lives = game.configuration().playerLives();
-        this.energy = game.configuration().playerEnergy();
-        this.diseaselevel = 1;
-        this.nbKey = 0;
-    }
-
+    //TakeVisitor
     @Override
     public void take(Heart heart) {
         setLives(1);
@@ -176,38 +159,45 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         heart.remove();
     }
 
+    @Override
     public void take(Princesse princesse) {
         gameWin = true;
     }
 
+    @Override
     public void take(Apple apple) {
         this.energy = energy + game.configuration().energyBoost();
         if (this.energy > game.configuration().playerEnergy()){
             this.energy = game.configuration().playerEnergy();
         }
         apple.remove();
-
     }
 
+    @Override
     public void take(PoisonedApple poisonedApple) {
         diseaselevel++;
         poisonedApple.remove();
         timeDisease = null;
     }
 
+    @Override
     public void take(Key key) {
         nbKey++;
         key.remove();
     }
-    @Override
-    public void doMove(Direction direction) {
-        // This method is called only if the move is possible, do not check again
-        Position nextPos = direction.nextPosition(getPosition());
-        Decor next = game.world().getGrid().get(nextPos);
-        setPosition(nextPos);
-        if (next != null)
-            next.takenBy(this);
-    }
+
+    //GETTER
+    public Direction getDirection() { return direction; }
+    public boolean isInvincible() { return invincible; }
+    public int getLives() { return lives; }
+    public int getEnergy() { return energy;}
+    public int getDiseaselevel() {return diseaselevel;}
+    public int getNbKey() {return nbKey;}
+    public boolean getGameWin(){ return gameWin;}
+
+    //Setter
+    public void setInvincibilityToTrue(){ this.invincible = true;}
+    public void setLives(int l) { this.lives += l; }
 
     @Override
     public String toString() {

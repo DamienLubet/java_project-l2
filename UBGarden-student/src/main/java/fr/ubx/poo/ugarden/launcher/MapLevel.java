@@ -53,14 +53,15 @@ public class MapLevel {
         return playerPosition;
     }
 
-    public List<Position> getBeesPositions() {
+    public List<Position> getBeesPositions(int level) {
+        beesPositions.clear();
         for (int i = 0; i < width; i++)
             for (int j = 0; j < height; j++)
                 if (grid[j][i] == Bee) {
                     if (beesPositions == null) // a changer après
                         throw new RuntimeException("Multiple definition of bee");
 
-                    beesPositions.add(new Position(1,i,j));
+                    beesPositions.add(new Position(level,i,j));
                 }
         return beesPositions;
     }

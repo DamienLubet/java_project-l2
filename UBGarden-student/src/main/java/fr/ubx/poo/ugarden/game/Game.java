@@ -40,6 +40,14 @@ public class Game {
         return bees;
     }
 
+    public void setBeeList() {
+        bees.clear();
+        Level level = (Level) this.world().getGrid();
+        for (Position pos : level.mapLevel().getBeesPositions(this.world().currentLevel())) {
+            bees.add(new Bee(this, pos));
+        }
+    }
+
 
     public World world() {
         return world;

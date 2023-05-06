@@ -40,12 +40,6 @@ public final class SpriteFactory {
         if (gameObject instanceof Door){
             return new SpriteDoor(layer, gameObject);
         }
-        if (gameObject instanceof Bee){
-            return new SpriteBee(layer, (Bee) gameObject);
-        }
-
-
-
         throw new RuntimeException("Unsupported sprite for decor " + gameObject);
     }
 }

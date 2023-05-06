@@ -6,6 +6,7 @@ import fr.ubx.poo.ugarden.go.GameObject;
 import fr.ubx.poo.ugarden.go.Takeable;
 import fr.ubx.poo.ugarden.go.Walkable;
 import fr.ubx.poo.ugarden.go.bonus.Bonus;
+import fr.ubx.poo.ugarden.go.personage.Player;
 import javafx.geometry.Pos;
 
 public abstract class Decor extends GameObject implements Walkable, Takeable  {
@@ -20,6 +21,7 @@ public abstract class Decor extends GameObject implements Walkable, Takeable  {
         super(position);
         this.bonus = bonus;
     }
+
 
     public Bonus getBonus() {
         return bonus;
