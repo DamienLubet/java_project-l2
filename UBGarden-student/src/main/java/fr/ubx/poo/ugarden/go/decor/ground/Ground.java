@@ -6,6 +6,7 @@ package fr.ubx.poo.ugarden.go.decor.ground;
 
 import fr.ubx.poo.ugarden.game.Position;
 import fr.ubx.poo.ugarden.go.decor.Decor;
+import fr.ubx.poo.ugarden.go.personage.Bee;
 import fr.ubx.poo.ugarden.go.personage.Player;
 
 public abstract class Ground extends Decor {
@@ -18,5 +19,8 @@ public abstract class Ground extends Decor {
     public boolean walkableBy(Player player) {
         return true;
     }
+
+    @Override
+    public boolean walkableBy(Bee bee) { return true; }
 
 }

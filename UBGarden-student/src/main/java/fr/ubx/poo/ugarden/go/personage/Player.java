@@ -42,8 +42,6 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         this.nbKey = 0;
     }
 
-
-
     //Movable function
     public void requestMove(Direction direction) {
         if (direction != this.direction) {
@@ -62,7 +60,7 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
             return false;
         }
         Decor next = game.world().getGrid().get(nextPos);
-        if(next instanceof Door && canWalkOn((Door) next)){
+        if(next instanceof Door && !canWalkOn((Door) next)){
             openDoor((Door) next);
         }
         if (!next.walkableBy(this)){
@@ -93,7 +91,8 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
             level.mapLevel().set(door.getPosition().x(), door.getPosition().y(), MapEntity.DoorNextOpened);
         }
     }
-    //Go to the nextLevel when the Player reach a Door
+
+    //Go to the new level when the Player reach a Door
     private void reachDoor() {
         Decor door = game.world().getGrid().get(getPosition());
         if (door instanceof Door) {
