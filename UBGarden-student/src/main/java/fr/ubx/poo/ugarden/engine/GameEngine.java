@@ -110,20 +110,20 @@ public final class GameEngine {
     private void checkLevel() {
         if (game.isSwitchLevelRequested()) {
             // Find the new level to switch to
-            int nextLevel = game.getSwitchLevel();
+            int newLevel = game.getSwitchLevel();
             // clear all sprites
             sprites.clear();
             // change the current level
             game.world().setCurrentLevel(game.getSwitchLevel());
             // Find the position of the door to reach
-            Level level = (Level) game.world().getGrid(nextLevel);
+            Level level = (Level) game.world().getGrid(newLevel);
             game.clearSwitchLevel();
             if(level == null){
                 throw new RuntimeException("Don't have a new level");
             }
             Position door = level.doorToReach();
             // Set the position of the player and the bees
-            this.game.getPlayer().setPosition(door);
+            game.getPlayer().setPosition(door);
             game.setBeeList();
             initialize();
         }

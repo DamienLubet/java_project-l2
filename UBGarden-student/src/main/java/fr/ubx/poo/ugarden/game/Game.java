@@ -11,15 +11,14 @@ import java.util.List;
 public class Game {
 
     private final Configuration configuration;
-
     public Configuration configuration() {
         return configuration;
     }
 
     private final World world;
     private final Player player;
-
     private final ArrayList bees;
+
     private boolean switchLevelRequested = false;
     private int switchLevel;
 
@@ -33,13 +32,13 @@ public class Game {
         }
     }
 
+    //GETTER
     public Player getPlayer() {return this.player;}
-
-
     public ArrayList<Bee> getBeeList() {
         return bees;
     }
 
+    //Setter
     public void setBeeList() {
         bees.clear();
         Level level = (Level) this.world().getGrid();

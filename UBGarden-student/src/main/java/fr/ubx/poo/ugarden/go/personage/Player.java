@@ -42,6 +42,8 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         this.nbKey = 0;
     }
 
+
+
     //Movable function
     public void requestMove(Direction direction) {
         if (direction != this.direction) {
@@ -60,10 +62,10 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
             return false;
         }
         Decor next = game.world().getGrid().get(nextPos);
+        if(next instanceof Door && canWalkOn((Door) next)){
+            openDoor((Door) next);
+        }
         if (!next.walkableBy(this)){
-            if(next instanceof Door){
-                openDoor((Door) next);
-            }
             return false;
         }
         if(this.energy - this.diseaselevel * next.energyConsumptionWalk() < 0){
@@ -72,8 +74,6 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
         this.energy = this.energy - this.diseaselevel * next.energyConsumptionWalk();
         return true;
     }
-
-
 
     @Override
     public void doMove(Direction direction) {
@@ -184,6 +184,13 @@ public class Player extends GameObject implements Movable, TakeVisitor, WalkVisi
     public void take(Key key) {
         nbKey++;
         key.remove();
+    }
+
+
+    //WalkVisitor Function
+    @Override
+    public boolean canWalkOn(Door door){
+        return door.getOpened();
     }
 
     //GETTER

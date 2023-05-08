@@ -18,12 +18,13 @@ public class Level implements Map {
     private final int width;
 
     private final int height;
-
+    private final Game game;
     private final MapLevel entities;
 
     private final java.util.Map<Position, Decor> decors = new HashMap<>();
 
     public Level(Game game, int level, MapLevel entities) {
+        this.game = game;
         this.level = level;
         this.entities = entities;
         this.width = entities.width();
@@ -84,6 +85,7 @@ public class Level implements Map {
                             entities.set(i, j, MapEntity.DoorNextOpened);
                         }
                         break;}
+                    case DoorNextOpened:
                     case DoorPrevOpened: {
                         Door doorOpened = new Door(position);
                         doorOpened.setOpenedToTrue();
@@ -155,8 +157,12 @@ public class Level implements Map {
         for (int i = 0; i < this.width; i++)
             for (int j = 0; j < this.height; j++) {
                 Position position = new Position(level, i, j);
+                Position playerPosition = game.getPlayer().getPosition();
                 MapEntity mapEntity = entities.get(i, j);
-                if (mapEntity == MapEntity.DoorPrevOpened || mapEntity == MapEntity.DoorNextOpened) {
+                if(playerPosition.level() < position.level() && mapEntity == MapEntity.DoorPrevOpened){
+                    return position;
+                }
+                else if(playerPosition.level() > position.level() && mapEntity == MapEntity.DoorNextOpened){
                     return position;
                 }
             }

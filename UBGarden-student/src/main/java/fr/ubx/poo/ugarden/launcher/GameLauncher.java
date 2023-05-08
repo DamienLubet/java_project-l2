@@ -69,16 +69,16 @@ public class GameLauncher {
             int numberOfLevels = Integer.parseInt(properties.getProperty("levels"));
             List<MapLevel> mapLevels = new ArrayList<>();
             boolean compression = Boolean.parseBoolean(properties.getProperty("compression"));
-            MapLevel level;
+            MapLevel map;
             for (int i = 1; i <= numberOfLevels; i++) {
                 if (!compression) {
                     MapRepoString mapRepoString = new MapRepoString();
-                    level = mapRepoString.load(properties.getProperty("level" + Integer.toString(i)));
-                    mapLevels.add(level);
+                    map = mapRepoString.load(properties.getProperty("level" + Integer.toString(i)));
+                    mapLevels.add(map);
                 } else {
                     MapRepoRLE mapRepoRLE = new MapRepoRLE();
-                    level = mapRepoRLE.load(properties.getProperty("level" + Integer.toString(i)));
-                    mapLevels.add(level);
+                    map = mapRepoRLE.load(properties.getProperty("level" + Integer.toString(i)));
+                    mapLevels.add(map);
                 }
             }
                 WorldLevels world = new WorldLevels(numberOfLevels);
@@ -86,12 +86,12 @@ public class GameLauncher {
                 List<Position> beePositions = mapLevels.get(0).getBeesPositions(1);
                 Configuration configuration = getConfiguration(properties);
                 game = new Game(world, configuration, playerPosition, beePositions);
+            //Set level of the game
             mapLevels.forEach(mapLevel -> {
                 int levelNumber = mapLevels.indexOf(mapLevel) + 1;
-                Level level2 = new Level(game, levelNumber, mapLevel);
-                world.put(levelNumber, level2);
+                Level level = new Level(game, levelNumber, mapLevel);
+                world.put(levelNumber, level);
             });
-
             } catch(IOException e){
                 throw new RuntimeException(e);
             } catch(NumberFormatException e){

@@ -23,12 +23,6 @@ public class Bee extends GameObject implements Movable{
     private Timer timeMove;
     private int lives;
 
-    public int getLives() {
-        return lives;
-    }
-
-    public void setLives(int l) { this.lives  += l; }
-
     public Bee(Game game, Position position) {
         super(game, position);
         this.direction = Direction.random();
@@ -38,7 +32,6 @@ public class Bee extends GameObject implements Movable{
     public Direction getDirection() {
         return direction;
     }
-
 
     @Override
     public final boolean canMove(Direction direction) {
@@ -51,7 +44,7 @@ public class Bee extends GameObject implements Movable{
             return false;
         }
         Decor next = game.world().getGrid().get(nextPos);
-        if (next instanceof Tree){
+        if (!next.walkableBy(this)){
             return false;
         }
         return true;
@@ -78,12 +71,6 @@ public class Bee extends GameObject implements Movable{
         }
     }
 
-
-    @Override
-    public void remove() {
-        super.remove();
-
-    }
     @Override
     public String toString() {
         return "Bee";
